@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F5F1EA">
 <title>Julie's 3D jobs</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3D jobs">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -72,31 +77,88 @@ background:var(--card);border:1px solid var(--line);border-radius:14px}
 .sent button{flex:none;border:0;background:none;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:underline}
 footer{margin-top:40px;font-size:13px;color:var(--mute);text-align:center}
 @media (min-width:640px){.wrap{padding-top:48px}header h1{font-size:42px}.card{padding:24px}}
+.tab{white-space:nowrap}
+.card{scroll-margin-top:84px}
+.card.flash{border-color:var(--green);box-shadow:0 0 0 3px var(--green-bg)}
+.pair{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.pair .btn{padding:0 8px;white-space:nowrap}
+.btn.quiet{background:transparent;color:var(--soft);border-color:#CFC6B6}
+.bell{display:flex;gap:14px;align-items:flex-start;margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.bell img{flex:none;width:44px;height:44px;border-radius:11px}
+.bell h3{margin:0 0 2px;font:600 17px/1.3 Fraunces,Georgia,serif}
+.bell p,.bell ol{margin:0;font-size:15px;color:var(--soft)}
+.bell ol{padding-left:20px;margin-top:6px}
+.bell .row{display:flex;gap:8px;margin-top:12px}
+.bell .btn{width:auto;min-height:44px}
+.bell .btn.text{background:none;border-color:transparent;color:var(--mute);padding:0 10px}
+.bellon{margin:14px 0 0;font-size:14px;color:var(--green);font-weight:500}
+[hidden]{display:none!important}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(28,27,24,.45)}
+dialog[open]{animation:up .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 4px;font-size:24px}
+.sheet .for{margin:0 0 16px;color:var(--mute);font-size:15px}
+.reasons{display:grid;gap:8px;border:0;padding:0;margin:0}
+.reasons label{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:500;cursor:pointer}
+.reasons input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid #B9AF9E;border-radius:50%}
+.reasons label:has(:checked){border-color:var(--green);background:var(--green-bg);color:#17452D}
+.reasons input:checked{border:6px solid var(--green);background:#fff}
+.sheet textarea{display:block;width:100%;margin-top:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#FFFEFB;color:var(--ink);font:16px/1.45 Inter,sans-serif;resize:none}
+.sheet textarea::placeholder{color:#7A746A;opacity:1}
+.sheet .acts{grid-template-columns:1fr 2fr;margin-top:14px}
+.btn:disabled{background:var(--grey-bg);border-color:var(--grey-bg);color:var(--mute);cursor:default}
+:focus-visible{outline:3px solid #9CC3AC;outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:14px;
+width:max-content;max-width:calc(100vw - 32px);padding:13px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(28,27,24,.22)}
+.toast button{border:0;background:none;padding:6px 2px;color:#BFE0CB;font:600 15px Inter,sans-serif;cursor:pointer}
+@media (max-width:400px){.tab{padding:11px 6px;font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.card{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <h1>Julie's 3D jobs</h1>
-<p>Paid 3D and design work people have posted in the last few days. Newest first.</p>
+<p>Paid 3D and design work that's still open. Newest first.</p>
 <div class="meta" id="meta"></div>
 </header>
 <div class="how"><b>How it works.</b> Copy the message, put your portfolio link where it's yellow, then tap the button to reach the person.
-When you've sent it, tap <b>Mark as messaged</b> and it moves to the Messaged tab.</div>
+When you've sent it, tap <b>Mark as messaged</b>. If a job isn't for you, tap <b>Not for me</b> and say why.<span id="learns" hidden> Your answers change which jobs show up here.</span></div>
+<div id="bell"></div>
 <nav class="tabs" role="tablist">
 <button class="tab" role="tab" id="t-open" aria-selected="true">To message<span class="n" id="n-open"></span></button>
 <button class="tab" role="tab" id="t-sent" aria-selected="false">Messaged<span class="n" id="n-sent"></span></button>
+<button class="tab" role="tab" id="t-gone" aria-selected="false">Cleared<span class="n" id="n-gone"></span></button>
 </nav>
 <section id="open"></section>
 <section id="sent" hidden></section>
-<footer>New jobs are added through the day. Messaged jobs are saved on this phone.</footer>
+<section id="gone" hidden></section>
+<footer id="foot"></footer>
 </div>
+<dialog id="why" aria-labelledby="why-h"><form class="sheet" method="dialog">
+<h2 id="why-h">Why isn't it for you?</h2>
+<p class="for" id="why-for"></p>
+<fieldset class="reasons" id="why-list" aria-label="Reason"></fieldset>
+<textarea id="why-note" rows="2" maxlength="300" placeholder="Anything else? (optional)" aria-label="Anything else"></textarea>
+<div class="acts"><button class="btn quiet" value="cancel" type="button" id="why-no">Keep it</button>
+<button class="btn primary" type="button" id="why-ok" disabled>Clear this job</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 <script>
-const JOBS = [{"id": "a33950cae043", "title": "SketchUp interior model for a jewellery shop", "platform": "Freelancer.com", "where": "", "created": 1797873999, "budget": "INR 12,500–37,500 fixed (about €125–380)", "stated": true, "chance": "Best chance", "pts": 8.0, "why": ["no hard requirements", "posted under an hour ago", "decent budget"], "what": "They need a detailed SketchUp model for a jewellery shop interior to evaluate furniture layout, finishes, and lighting.", "said": "I need a detailed SketchUp model for a jewellery shop interior. The model should include the main customer area, staff work areas, and the reception and entrance. I will use the model to evaluate furniture layout and...", "tip": "Since they need to evaluate space planning and finishes easily, lead with a screenshot of a clean layer structure or tag setup in SketchUp to show your models are built for quick client edits.", "who": "Client on Freelancer.com", "msg": "Hi there, your jewellery shop interior model needs a clean layout for the customer area, staff zones, and entrance so you can test furniture and lighting easily. To keep finishes and lighting straightforward to adjust, I would build the display cases and wall panels on organized tags from the start. What style reference or mood board do you have for the overall look? You can check my work at [your portfolio link].", "how": "Bid through Freelancer.com, it is the only way to reach this client. Paste the text above as your proposal.", "action": "Bid on Freelancer", "action_url": "https://www.freelancer.com/projects/google-sketchup/SketchUp-Office-Shop-Interior-Model", "url": "https://www.freelancer.com/projects/google-sketchup/SketchUp-Office-Shop-Interior-Model", "compete": "17 bids so far", "bid_avg": "INR 15,896 (about €160)"}, {"id": "26e0dd76bc3a", "title": "3D modeler for an artist mannequin project", "platform": "Bluesky", "where": "", "created": 1797790956, "budget": "Not stated, ask them", "stated": false, "chance": "Good chance", "pts": 4.0, "why": ["no hard requirements", "strong fit", "direct contact with the poster"], "what": "The poster is looking for a 3D modeler to bring their sketch of an artist's mannequin to life.", "said": "Hey folks! I'm looking for a 3D modeler to help with a little secret project I've been working on 🤫 I'll sketch a design for an artist's mannequin, and I'd love someone to bring it to life in 3D. This is paid work! If...", "tip": "Clarify immediately whether the mannequin is for physical 3D printing or digital rigging, as mechanical joint tolerances and mesh structure differ completely between the two.", "who": "@davis.social", "msg": "Hi davis.social, your custom artist mannequin project sounds great, especially getting the joint articulation and range of motion right from your sketch. My portfolio is at [your portfolio link]. Is this mannequin intended for physical 3D printing or digital use, and would you like to start with a quick structural blockout once you share the design?", "how": "Tap Reply on their post and paste the text above. You need a free Bluesky account.", "action": "Reply on Bluesky", "action_url": "https://bsky.app/profile/davis.social/post/3n54ndpq2yc2x", "url": "https://bsky.app/profile/davis.social/post/3n54ndpq2yc2x", "compete": "", "bid_avg": ""}];
-const BUILT = 1797875314;
-const KEY = 'jp-messaged-v1';
-const store = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
-const save = s => localStorage.setItem(KEY, JSON.stringify(s));
+let DATA = {"inbox": "", "built": 1797876952, "jobs": [{"id": "a33950cae043", "title": "SketchUp interior model for a jewellery shop", "platform": "Freelancer.com", "where": "", "created": 1797873999, "budget": "INR 12,500–37,500 fixed (about €125–380)", "stated": true, "chance": "Best chance", "pts": 8.0, "why": ["no hard requirements", "posted under an hour ago", "decent budget"], "what": "They need a detailed SketchUp model for a jewellery shop interior to evaluate furniture layout, finishes, and lighting.", "said": "I need a detailed SketchUp model for a jewellery shop interior. The model should include the main customer area, staff work areas, and the reception and entrance. I will use the model to evaluate furniture layout and...", "tip": "Since they need to evaluate space planning and finishes easily, lead with a screenshot of a clean layer structure or tag setup in SketchUp to show your models are built for quick client edits.", "who": "Client on Freelancer.com", "msg": "Hi there, your jewellery shop interior model needs a clean layout for the customer area, staff zones, and entrance so you can test furniture and lighting easily. To keep finishes and lighting straightforward to adjust, I would build the display cases and wall panels on organized tags from the start. What style reference or mood board do you have for the overall look? You can check my work at [your portfolio link].", "how": "Bid through Freelancer.com, it is the only way to reach this client. Paste the text above as your proposal.", "action": "Bid on Freelancer", "action_url": "https://www.freelancer.com/projects/google-sketchup/SketchUp-Office-Shop-Interior-Model", "url": "https://www.freelancer.com/projects/google-sketchup/SketchUp-Office-Shop-Interior-Model", "compete": "19 bids so far", "bid_avg": "INR 15,539 (about €155)", "match": 3}, {"id": "26e0dd76bc3a", "title": "3D modeler for an artist mannequin project", "platform": "Bluesky", "where": "", "created": 1797790956, "budget": "Not stated, ask them", "stated": false, "chance": "Good chance", "pts": 4.0, "why": ["no hard requirements", "strong fit", "direct contact with the poster"], "what": "The poster is looking for a 3D modeler to bring their sketch of an artist's mannequin to life.", "said": "Hey folks! I'm looking for a 3D modeler to help with a little secret project I've been working on 🤫 I'll sketch a design for an artist's mannequin, and I'd love someone to bring it to life in 3D. This is paid work! If...", "tip": "Clarify immediately whether the mannequin is for physical 3D printing or digital rigging, as mechanical joint tolerances and mesh structure differ completely between the two.", "who": "@davis.social", "msg": "Hi davis.social, your custom artist mannequin project sounds great, especially getting the joint articulation and range of motion right from your sketch. My portfolio is at [your portfolio link]. Is this mannequin intended for physical 3D printing or digital use, and would you like to start with a quick structural blockout once you share the design?", "how": "Tap Reply on their post and paste the text above. You need a free Bluesky account.", "action": "Reply on Bluesky", "action_url": "https://bsky.app/profile/davis.social/post/3n54ndpq2yc2x", "url": "https://bsky.app/profile/davis.social/post/3n54ndpq2yc2x", "compete": "", "bid_avg": "", "match": 3}], "state": {"messaged": {}, "cleared": {}}, "acks": [], "hidden": 0, "answers": 0};
+const INBOX = {"key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuKWfEzImm5F2woewOzGIdjqI4XtXGUB5HSiWojg+nv3hr+jCcw6oIJgiVnQbiTJsxiz5+LwhQ93U8/PJgLkkWEgOE7usimyzjO3MJnTXNaH89eGZSu9aC4JltUm5gEZTNY26WtqSsyzlc6xVHqG44PmRjuMEeu5iFCv2OlsMJVgO77arsX81/DSDJs5111b+5CSorvcrkDabCnS9S12/cYEG6Kd6AJFy98j6AqCyFJHMRVq1E/Cw1denHcijuiadNWgREukBrp5GUqNU5dXYHpRA43xxUJCfAEx71ps1zGkqE98wGTosjK9OheatjSVJgUq0C0GtmL6dDCgomupRvwIDAQAB", "vapid": "BMwq0KHSf9xZYQJkOj5skEMK1pr5Od5B3QJaxlDGbGqhyX5QbyzOP7WH4pqIjI9rM3UhGWR51-WsLXrtZ63gyZE"};
+// ?preview lets Sam try everything without it counting as Julie's answers
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+const QK = PREVIEW ? 'jp-queue-preview' : 'jp-queue-v2';
+const REASONS = {style: 'Not my kind of work', hard: 'Too technical for me', pay: 'Pays too little', ask: 'They want too much experience',
+  trust: "Doesn't look genuine", crowd: 'Too many people on it', other: 'Something else'};
+const $ = id => document.getElementById(id);
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const now = () => Math.floor(Date.now() / 1000);
+const b64 = buf => { let s = ''; for (const x of new Uint8Array(buf)) s += String.fromCharCode(x); return btoa(s); };
+const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ago(t) {
   const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
@@ -111,7 +173,7 @@ function card(j) {
   return `<article class="card" id="j-${j.id}">
   <div class="top"><span class="src">${esc(j.where ? j.platform + " · " + j.where : j.platform)}</span><span>${ago(j.created)}</span></div>
   <h2>${esc(j.title)}</h2>
-  <div class="chips"><span class="chip ${cls}">${esc(j.chance)}</span><span class="chip">${esc(j.budget)}</span>${j.compete ? `<span class="chip">${esc(j.compete)}</span>` : ''}</div>
+  <div class="chips"><span class="chip ${cls}">${esc(j.chance)}</span>${j.match === 5 ? '<span class="chip best">Your kind of job</span>' : ''}<span class="chip">${esc(j.budget)}</span>${j.compete ? `<span class="chip">${esc(j.compete)}</span>` : ''}</div>
   ${j.tip ? `<p class="tip"><b>How to win this one.</b> ${esc(j.tip)}</p>` : ''}
   <div class="label">What they need</div><p class="what">${esc(j.what)}</p>
   <div class="label">Your message</div>
@@ -122,7 +184,8 @@ function card(j) {
     <a class="btn primary wide" href="${esc(j.action_url)}" target="_blank" rel="noopener">${esc(j.action)}</a>
     <button class="btn ghost${j.action_url !== j.url ? '' : ' wide'}" data-copy="${j.id}">Copy message</button>
     ${j.action_url !== j.url ? `<a class="btn ghost" href="${esc(j.url)}" target="_blank" rel="noopener">Open the post</a>` : ''}
-    <button class="btn done wide" data-mark="${j.id}">Mark as messaged</button>
+    <div class="wide pair"><button class="btn done" data-mark="${j.id}">Mark as messaged</button>
+    <button class="btn quiet" data-clear="${j.id}">Not for me</button></div>
   </div>
   ${(j.said || j.who || (j.why && j.why.length)) ? `<details><summary>More about this job</summary>
     ${j.why && j.why.length ? `<div class="label">Why it's a good one</div><p class="what">${esc(j.why.join(', '))}</p>` : ''}
@@ -131,47 +194,173 @@ function card(j) {
   </details>` : ''}
 </article>`;
 }
+/* Every tap is kept on the phone until the server confirms it, so nothing is lost offline. */
+function addEvent(e) {
+  e = Object.assign({id: crypto.randomUUID(), at: now()}, e);
+  put(QK, get(QK, []).concat(e)); flush(); return e;
+}
+async function seal(e) {
+  const rsa = await crypto.subtle.importKey('spki', un64(INBOX.key), {name: 'RSA-OAEP', hash: 'SHA-256'}, false, ['encrypt']);
+  const aes = await crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, true, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const {snap, sentAt, ...clean} = e;
+  const d = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, aes, new TextEncoder().encode(JSON.stringify(clean)));
+  const k = await crypto.subtle.encrypt({name: 'RSA-OAEP'}, rsa, await crypto.subtle.exportKey('raw', aes));
+  return JSON.stringify({k: b64(k), i: b64(iv), d: b64(d)});
+}
+let busy = false;
+async function flush() {
+  if (PREVIEW || busy || !DATA.inbox) return; busy = true;
+  try {
+    const acks = new Set(DATA.acks);
+    put(QK, get(QK, []).filter(e => !acks.has(e.id)));
+    for (const e of get(QK, [])) {
+      if (e.sentAt && now() - e.sentAt < 3600) continue;
+      const r = await fetch(DATA.inbox + '/in', {method: 'POST', body: await seal(e)});
+      if (!r.ok) break;
+      put(QK, get(QK, []).map(x => x.id === e.id ? Object.assign(x, {sentAt: now()}) : x));
+    }
+  } catch (err) { /* offline: tried again next time the page opens */ }
+  busy = false;
+}
+/* What the server knows, with this phone's newest taps on top. */
+function state() {
+  const s = {messaged: Object.assign({}, DATA.state.messaged), cleared: Object.assign({}, DATA.state.cleared)};
+  const acks = new Set(DATA.acks);
+  for (const e of get(QK, [])) {
+    if (!e.job || acks.has(e.id)) continue;
+    delete s.messaged[e.job]; delete s.cleared[e.job];
+    if (e.t !== 'open') s[e.t][e.job] = Object.assign({at: e.at}, e.snap);
+  }
+  return s;
+}
+const snap = j => ({title: j.title, url: j.url, platform: j.where || j.platform});
+const list = (o, word, empty) => { const v = Object.entries(o).sort((a, b) => b[1].at - a[1].at);
+  return v.length ? v.map(([id, x]) => `<div class="sent"><div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+    <span class="when">${esc(x.platform)} · ${word} ${ago(x.at)}</span></div><button data-undo="${id}" aria-label="Put ${esc(x.title)} back">Undo</button></div>`).join('')
+    : `<div class="empty">${empty}</div>`; };
+let shown = '';
 function render() {
-  const s = store();
-  const open = JOBS.filter(j => !s[j.id]);
-  const sent = Object.entries(s).map(([id, v]) => Object.assign({id}, v)).sort((a, b) => b.at - a.at);
-  document.getElementById('open').innerHTML = open.length ? open.map(card).join('')
-    : '<div class="empty">Nothing new to message right now.<br>New jobs appear here through the day.</div>';
-  document.getElementById('sent').innerHTML = sent.length ? sent.map(v => `<div class="sent"><div>
-      <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>
-      <span class="when">${esc(v.platform)} · messaged ${ago(v.at)}</span></div>
-      <button data-undo="${v.id}">Undo</button></div>`).join('')
-    : '<div class="empty">Jobs you mark as messaged show up here.</div>';
-  document.getElementById('n-open').textContent = open.length;
-  document.getElementById('n-sent').textContent = sent.length;
-  document.getElementById('meta').textContent = 'Updated ' + ago(BUILT) + ' · ' + JOBS.length + ' open job' + (JOBS.length === 1 ? '' : 's');
+  const s = state();
+  const open = DATA.jobs.filter(j => !s.messaged[j.id] && !s.cleared[j.id]);
+  const html = open.length ? open.map(card).join('') : '<div class="empty">Nothing new to message right now.<br>New jobs appear here through the day.</div>';
+  if (html !== shown) { $('open').innerHTML = html; shown = html; }
+  $('sent').innerHTML = list(s.messaged, 'messaged', 'Jobs you mark as messaged show up here.');
+  $('gone').innerHTML = list(s.cleared, 'cleared', "Jobs you clear show up here, in case you change your mind.");
+  $('learns').hidden = !DATA.inbox;
+  $('n-open').textContent = open.length;
+  $('n-sent').textContent = Object.keys(s.messaged).length;
+  $('n-gone').textContent = Object.keys(s.cleared).length;
+  $('meta').textContent = 'Updated ' + ago(DATA.built) + ' · ' + open.length + ' job' + (open.length === 1 ? '' : 's') + ' to message' + (PREVIEW ? ' · preview, nothing is saved to her list' : '');
+  $('foot').textContent = 'New jobs are added through the day.' + (DATA.hidden ? ` ${DATA.hidden} left out because of your answers.` : '');
 }
 function tab(which) {
-  for (const t of ['open', 'sent']) {
-    document.getElementById('t-' + t).setAttribute('aria-selected', t === which);
-    document.getElementById(t).hidden = t !== which;
-  }
+  for (const t of ['open', 'sent', 'gone']) { $('t-' + t).setAttribute('aria-selected', t === which); $(t).hidden = t !== which; }
 }
-document.getElementById('t-open').onclick = () => tab('open');
-document.getElementById('t-sent').onclick = () => tab('sent');
+for (const t of ['open', 'sent', 'gone']) $('t-' + t).onclick = () => tab(t);
+let toastT;
+function toast(text, undo) {
+  $('toast').innerHTML = `<span>${esc(text)}</span>${undo ? `<button data-undo="${undo}">Undo</button>` : ''}`;
+  $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 6000);
+}
+function leave(id, then) {
+  const el = $('j-' + id); if (el) el.classList.add('leaving');
+  setTimeout(() => { render(); then(); }, 250);
+}
+/* clearing a job */
+let picking = null;
+$('why-list').innerHTML = Object.entries(REASONS).map(([k, v]) => `<label><input type="radio" name="why" value="${k}">${v}</label>`).join('');
+const picked = () => (document.querySelector('[name=why]:checked') || {}).value;
+function ready() {
+  const other = picked() === 'other';
+  $('why-note').placeholder = other ? 'What put you off?' : 'Anything else? (optional)';
+  $('why-ok').disabled = !picked() || (other && !$('why-note').value.trim());
+}
+$('why-list').onchange = ready; $('why-note').oninput = ready;
+$('why-no').onclick = () => $('why').close();
+$('why').onclick = e => { if (e.target === $('why')) $('why').close(); };
+$('why-ok').onclick = () => {
+  const j = picking;
+  addEvent({t: 'cleared', job: j.id, reason: picked(), note: $('why-note').value.trim(), snap: snap(j)});
+  $('why').close(); leave(j.id, () => toast('Moved to Cleared.', j.id));
+};
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.copy) {
-    const t = document.getElementById('m-' + b.dataset.copy).innerText;
-    try { await navigator.clipboard.writeText(t); }
-    catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById('m-' + b.dataset.copy));
-      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+    const el = $('m-' + b.dataset.copy);
+    try { await navigator.clipboard.writeText(el.innerText); }
+    catch (err) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
     b.textContent = 'Copied'; b.classList.add('copied');
     setTimeout(() => { b.textContent = 'Copy message'; b.classList.remove('copied'); }, 1800);
   } else if (b.dataset.mark) {
-    const j = JOBS.find(x => x.id === b.dataset.mark); const s = store();
-    s[j.id] = {title: j.title, url: j.url, platform: j.where || j.platform, at: Math.floor(Date.now() / 1000)}; save(s);
-    const el = document.getElementById('j-' + j.id); el.classList.add('leaving'); setTimeout(render, 250);
+    const j = DATA.jobs.find(x => x.id === b.dataset.mark);
+    addEvent({t: 'messaged', job: j.id, snap: snap(j)}); leave(j.id, () => toast('Moved to Messaged.', j.id));
+  } else if (b.dataset.clear) {
+    picking = DATA.jobs.find(x => x.id === b.dataset.clear);
+    $('why-for').textContent = picking.title; $('why-note').value = '';
+    document.querySelectorAll('[name=why]').forEach(x => { x.checked = false; }); ready(); $('why').showModal();
   } else if (b.dataset.undo) {
-    const s = store(); delete s[b.dataset.undo]; save(s); render();
-  }
+    addEvent({t: 'open', job: b.dataset.undo}); $('toast').hidden = true; render();
+  } else if (b.id === 'bell-on') turnOn();
+  else if (b.id === 'bell-later') { put('jp-bell-later', now()); bell(); }
 });
-render();
+/* notifications */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const box = (title, body, btns = '') => `<div class="bell"><img src="icon-192.png" alt=""><div><h3>${title}</h3>${body}${btns}</div></div>`;
+const later = '<button class="btn text" id="bell-later">Not now</button>';
+async function bell(msg) {
+  const el = $('bell');
+  if (!DATA.inbox) { el.innerHTML = ''; return; } // never offer notifications we could not deliver
+  if (can && Notification.permission === 'granted') {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (reg && await reg.pushManager.getSubscription()) { el.innerHTML = '<p class="bellon">Notifications are on. You\'ll hear about new jobs between 8am and 10pm.</p>'; return; }
+  }
+  if (msg) { el.innerHTML = box('That didn\'t work', `<p>${esc(msg)}</p>`, '<div class="row"><button class="btn primary" id="bell-on">Try again</button></div>'); return; }
+  if (can && Notification.permission === 'denied') {
+    el.innerHTML = box('Notifications are blocked', '<p>Allow them for this page in your phone\'s settings, then open it again.</p>'); return;
+  }
+  if (now() - get('jp-bell-later', 0) < 3 * 86400) { el.innerHTML = ''; return; }
+  if (can) el.innerHTML = box('Hear about new jobs first', '<p>The first few replies usually win. Get a short notification when a good one lands.</p>',
+    `<div class="row"><button class="btn primary" id="bell-on">Turn on</button>${later}</div>`);
+  else if (ios && !standalone) el.innerHTML = box('Hear about new jobs first',
+    '<p>On iPhone this needs to be on your Home Screen first.</p><ol><li>Open this page in Safari</li><li>Tap Share, then Add to Home Screen</li><li>Open 3D jobs from there and tap Turn on</li></ol>', `<div class="row">${later}</div>`);
+  else el.innerHTML = box('Hear about new jobs first', '<p>Open this page in Chrome on your phone to turn on notifications.</p>', `<div class="row">${later}</div>`);
+}
+async function turnOn() {
+  const btn = $('bell-on'); btn.disabled = true; btn.textContent = 'Turning on…';
+  try {
+    if (await Notification.requestPermission() !== 'granted') return bell();
+    await navigator.serviceWorker.register('sw.js'); const reg = await navigator.serviceWorker.ready;
+    const sub = await Promise.race([reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: un64(INBOX.vapid)}),
+      new Promise((_, no) => setTimeout(() => no(new Error('slow')), 30000))]);
+    addEvent({t: 'sub', sub: sub.toJSON(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone});
+    reg.showNotification('Notifications are on', {body: 'New 3D jobs will show up like this.', icon: 'icon-192.png', badge: 'badge-96.png', tag: 'hello', data: {url: './'}});
+    bell();
+  } catch (err) { bell('Your phone wouldn\'t turn notifications on. Check you\'re online and try again.'); }
+}
+/* keep it current */
+async function refresh() {
+  try { const r = await fetch('jobs.json?t=' + Date.now(), {cache: 'no-store'}); const d = await r.json();
+    if (d.built > DATA.built) { const had = !!DATA.inbox; DATA = d; if (had !== !!d.inbox) bell(); } } catch (e) {}
+  render(); flush();
+}
+function jump() {
+  const m = location.hash.match(/^#j-(\w+)$/); if (!m) return; tab('open');
+  const el = $('j-' + m[1]); if (!el) return;
+  el.scrollIntoView(); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2600);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+setInterval(() => { if (!document.hidden) refresh(); }, 300000);
+addEventListener('hashchange', async () => { await refresh(); jump(); });
+addEventListener('online', flush);
+// jobs she marked before this version lived only on her phone: hand them over once
+if (!PREVIEW) { const old = get('jp-messaged-v1', null);
+  if (old) { for (const [id, v] of Object.entries(old)) addEvent({t: 'messaged', job: id, at: v.at, snap: {title: v.title, url: v.url, platform: v.platform}});
+    localStorage.removeItem('jp-messaged-v1'); } }
+if (can) navigator.serviceWorker.register('sw.js').catch(() => {});
+render(); bell(); refresh().then(jump);
 </script>
 </body>
 </html>
